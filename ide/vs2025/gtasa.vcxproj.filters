@@ -540,6 +540,9 @@
     <ClCompile Include="..\..\src\Game\Modern\ModernControls.cpp">
       <Filter>src\Game\Modern</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\src\Game\Modern\ModernDriving.cpp">
+      <Filter>src\Game\Modern</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\src\Game\Modern\ModernMovement.cpp">
       <Filter>src\Game\Modern</Filter>
     </ClCompile>

@@ -38,6 +38,7 @@
 #include "../ModelInfo/ClumpModelInfo.h"
 #include "../ModelInfo/ModelInfo.h"
 #include "../ModelInfo/VehicleModelInfo.h"
+#include "../Modern/ModernDriving.h"
 #include "../Peds/Ped.h"
 #include "../Peds/PedIK.h"
 #include "../Peds/PedIntelligence.h"
@@ -2732,6 +2733,7 @@ void CBike::ProcessControlInputs(uint8 CtrlNum) {
   else
     SetIsHandbrakeOn(CPad::GetPad(CtrlNum)->GetHandBrake());
 
+  const float fOldSteer = fSteer;
   if (CCamera::m_bUseMouse3rdPerson && CVehicle::m_bEnableMouseSteering) {
     if (CPad::GetPad(CtrlNum)->GetAmountMouseMoved().x != 0.0f ||
         CPad::GetPad(CtrlNum)->GetAmountMouseMoved().y != 0.0f ||
@@ -2786,6 +2788,7 @@ void CBike::ProcessControlInputs(uint8 CtrlNum) {
         0.2f;
   }
 
+  fSteer = ModernDriving::Steer(this, CPad::GetPad(CtrlNum), fOldSteer, fSteer);
   fSteer = CMaths::Min(CMaths::Max(fSteer, -1.0f), 1.0f);
   RideAnimData.m_fLeanFwd =
       CMaths::Min(CMaths::Max(RideAnimData.m_fLeanFwd, -1.0f), 1.0f);

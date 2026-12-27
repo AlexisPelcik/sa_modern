@@ -47,6 +47,7 @@
 #include "../ModelInfo/ClumpModelInfo.h"
 #include "../ModelInfo/ModelInfo.h"
 #include "../ModelInfo/VehicleModelInfo.h"
+#include "../Modern/ModernDriving.h"
 #include "../Objects/CutsceneObject.h"
 #include "../Objects/DummyObject.h"
 #include "../Peds/Ped.h"
@@ -6032,6 +6033,7 @@ void CAutomobile::ProcessControlInputs(uint8 CtrlNum) {
     SetIsHandbrakeOn(CPad::GetPad(CtrlNum)->GetHandBrake() != 0);
   }
 
+  const float fOldSteer = fSteer;
   // PC's: Android steers with GetNewSteeringAmt (touch), and PC with the mouse,
   // when it's on for cars
   if (CCamera::m_bUseMouse3rdPerson && CVehicle::m_bEnableMouseSteering) {
@@ -6067,6 +6069,7 @@ void CAutomobile::ProcessControlInputs(uint8 CtrlNum) {
     CVehicle::m_nLastControlInput = 0;
   }
 
+  fSteer = ModernDriving::Steer(this, CPad::GetPad(CtrlNum), fOldSteer, fSteer);
   fSteer = CMaths::Max(-1.0f, CMaths::Min(1.0f, fSteer));
 
   Forwardness = (CPad::GetPad(CtrlNum)->GetAccelerate() -

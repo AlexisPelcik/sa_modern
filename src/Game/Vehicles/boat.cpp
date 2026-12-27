@@ -28,6 +28,7 @@
 #include "../ModelInfo/ClumpModelInfo.h"
 #include "../ModelInfo/ModelInfo.h"
 #include "../ModelInfo/VehicleModelInfo.h"
+#include "../Modern/ModernDriving.h"
 #include "../Objects/Object.h"
 #include "../Peds/PlayerPed.h"
 #include "../RwStuff/VisibilityPlugins.h"
@@ -797,6 +798,7 @@ void CBoat::ProcessControlInputs(uint8 CtrlNum) {
     m_fGasPedal = -0.3f * m_fBrakePedal;
   }
 
+  const float fOldSteer = fSteer;
   if (CCamera::m_bUseMouse3rdPerson && CVehicle::m_bEnableMouseSteering) {
     if (CPad::GetPad(CtrlNum)->GetAmountMouseMoved().x != 0.0f ||
         (CMaths::Abs(fSteer) > 0.0f && CVehicle::m_nLastControlInput == 2 &&
@@ -827,6 +829,7 @@ void CBoat::ProcessControlInputs(uint8 CtrlNum) {
     CVehicle::m_nLastControlInput = 0;
   }
 
+  fSteer = ModernDriving::Steer(this, CPad::GetPad(CtrlNum), fOldSteer, fSteer);
   fSteer = CMaths::Max(-1.0f, CMaths::Min(1.0f, fSteer));
 
   float fSteerSquared = fSteer >= 0.0f ? fSteer * fSteer : -(fSteer * fSteer);

@@ -429,6 +429,9 @@ const UserSettingsKey UserSettingsKeys[] = {
     {"Controls", "ModernMovement",
      "On foot: 1 quicker starts, turns and stops, the sprint held instead of "
      "tapped and round stick dead zones; 0 PC's"},
+    {"Controls", "ModernDriving",
+     "In a vehicle: 1 the accelerator and brake follow how far the trigger is "
+     "pulled, the stick steers finely and the keys ease in; 0 PC's"},
     {"Controls", "WeaponWheel",
      "1 the previous-weapon control, held, shows every weapon to pick from; 0 "
      "it only changes to the previous one"},
@@ -1363,6 +1366,8 @@ const NamedKey NamedKeys[] = {
     {"PadLayout", "Controls", "PadLayout", false, NamedKey::BOOL, 0, 1, "1"},
     {"ModernMovement", "Controls", "ModernMovement", false, NamedKey::BOOL, 0,
      1, "1"},
+    {"ModernDriving", "Controls", "ModernDriving", false, NamedKey::BOOL, 0, 1,
+     "1"},
     {"WeaponWheel", "Controls", "WeaponWheel", false, NamedKey::BOOL, 0, 1,
      "1"},
     {"WeaponWheelSlowMotion", "Controls", "WeaponWheelSlowMotion", false,

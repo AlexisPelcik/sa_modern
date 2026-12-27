@@ -20,7 +20,8 @@ bool IsOn();
 // ---- the sticks (CapturePad), each from -1 to 1 ----
 
 // On foot, takes each stick's round dead zone off and stretches the rest over
-// its whole way. Returns the dead zone an axis still has: none then, else PC's
+// its whole way. Returns the dead zone an axis still has: none then, else PC's.
+// In a vehicle the sticks are ModernDriving's
 float ShapeSticks(int PadNumber, float &LeftX, float &LeftY, float &RightX,
                   float &RightY);
 
