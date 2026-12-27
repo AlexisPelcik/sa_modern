@@ -180,25 +180,6 @@ bool HasSmgAmmo(CPed *pPed) {
   return Smg.m_eWeaponType != WEAPONTYPE_UNARMED && Smg.m_nAmmoTotal > 0;
 }
 
-// PC's test for the driving controls (AffectControllerStateOn_ButtonDown)
-bool IsDriving() {
-  CPlayerPed *pPed = FindPlayerPed();
-  return FindPlayerVehicle() && pPed && pPed->GetPedState() == PED_DRIVING &&
-         CPad::GetPad(0)->DisablePlayerControls == 0;
-}
-
-void SetPedal(e_ControllerAction Action, int16 &Pedal) {
-  const RwInt32 Button = PadButton(Action);
-  if (Button < JOYBUTTON_ONE || Button > JOYBUTTON_SIXTEEN)
-    return;
-  // the low bits are the pads' own (PortPadState): DirectInput only has the
-  // button's 0x80
-  const int Pressure =
-      ControlsManager.m_NewJoyState.rgbButtons[Button - 1] & 0x7f;
-  if (Pressure != 0)
-    Pedal = (int16)(Pressure * PAD_BUTTON_DOWN / 0x7f);
-}
-
 bool bShooting = false;      // L1 turned shooting mode on
 bool bTaskIsOurs = false;    // and started the drive-by task that's running
 bool bScriptForbids = false; // SET_PLAYER_CAN_DO_DRIVE_BY 0 came meanwhile
@@ -292,13 +273,6 @@ void DrivingButtonDown(RwInt32 Button, CControllerState &State) {
   if (CTimer::m_FrameCounter - LastToggleFrame > 1)
     bShooting = !bShooting;
   LastToggleFrame = CTimer::m_FrameCounter;
-}
-
-void PedalPressure(CControllerState &State) {
-  if (!IsDriving())
-    return;
-  SetPedal(VEHICLE_ACCELERATE, State.ButtonCross);
-  SetPedal(VEHICLE_BRAKE, State.ButtonSquare);
 }
 
 bool WantsToShootFromCar(CPed *pPed, CVehicle *pVehicle) {
