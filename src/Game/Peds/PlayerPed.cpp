@@ -30,6 +30,7 @@
 #include "../ModelInfo/PedModelInfo.h"
 #include "../ModelInfo/VehicleModelInfo.h"
 #include "../ModelInfo/WeaponModelInfo.h"
+#include "../Modern/FreeAim.h"
 #include "../Modern/ModernMovement.h"
 #include "../Modern/WeaponWheel.h"
 #include "../Objects/CutsceneObject.h"
@@ -1846,7 +1847,7 @@ void CPlayerPed::Clear3rdPersonMouseTarget() {
 void CPlayerPed::Compute3rdPersonMouseTarget(bool bUseCrosshair) {
   CPed *pTarget = nullptr;
 
-  if (CCamera::m_bUseMouse3rdPerson) {
+  if (FreeAim::HasCrosshairTarget(this)) {
     const float fRange = CWeaponInfo::GetWeaponInfo(
                              GetWeapon()->GetWeaponType(), GetWeaponSkill())
                              ->GetTargetRange();
@@ -1878,7 +1879,10 @@ void CPlayerPed::Compute3rdPersonMouseTarget(bool bUseCrosshair) {
                                      false, false, true, false, false, false,
                                      false, false)) {
         CPed *pHitPed = (CPed *)pHitEntity;
-        if (pHitEntity != this && pHitPed->IsAlive())
+        // PC's mouse finds a ped behind a wall too
+        if (pHitEntity != this && pHitPed->IsAlive() &&
+            (CCamera::m_bUseMouse3rdPerson ||
+             !FreeAim::IsBehindWall(vecSource, colPoint.GetPosition())))
           pTarget = pHitPed;
       }
       CWorld::ResetLineTestOptions();
@@ -1930,6 +1934,9 @@ void CPlayerPed::Compute3rdPersonMouseTarget(bool bUseCrosshair) {
 
 void CPlayerPed::DrawTriangleForMouseRecruitPed() const {
   if (!m_pMouseLockOnRecruitPed)
+    return;
+  // no marker over the ped a gun is aimed at (FreeAim.h)
+  if (FreeAim::NeverLocks(FindPlayerPed(0)))
     return;
 
   RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)FALSE);
@@ -2285,7 +2292,7 @@ CPed *CPlayerPed::FindPedToAttack() {
 
 void CPlayerPed::ProcessGroupBehaviour(CPad *pPad) {
   CEntity *pTargetEnt = GetWeaponLockOnTarget();
-  if (CCamera::m_bUseMouse3rdPerson && pTargetEnt == nullptr)
+  if (FreeAim::HasCrosshairTarget(this) && pTargetEnt == nullptr)
     pTargetEnt = m_pMouseLockOnRecruitPed;
 
   // ME (#3296): libGTASA's bIsMember, bHasGangMember, NumInGroup, nCurMember
@@ -2517,7 +2524,7 @@ void CPlayerPed::PlayerWantsToAttack() {
       pGroupIntelligence->ReportAllBarScriptTasksFinished();
 
       pTargetEnt = GetWeaponLockOnTarget();
-      if (CCamera::m_bUseMouse3rdPerson && pTargetEnt == nullptr)
+      if (FreeAim::HasCrosshairTarget(this) && pTargetEnt == nullptr)
         pTargetEnt = m_pMouseLockOnRecruitPed;
 
       if (pTargetEnt) {

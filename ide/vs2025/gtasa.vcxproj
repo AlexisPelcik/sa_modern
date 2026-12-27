@@ -344,6 +344,7 @@
     <ClCompile Include="..\..\src\Game\Core\user.cpp" />
     <ClCompile Include="..\..\src\Game\Core\Screenshot.cpp" />
     <ClCompile Include="..\..\src\Game\Core\UserSettings.cpp" />
+    <ClCompile Include="..\..\src\Game\Modern\FreeAim.cpp" />
     <ClCompile Include="..\..\src\Game\Modern\ModernControls.cpp" />
     <ClCompile Include="..\..\src\Game\Modern\ModernDriving.cpp" />
     <ClCompile Include="..\..\src\Game\Modern\ModernMovement.cpp" />

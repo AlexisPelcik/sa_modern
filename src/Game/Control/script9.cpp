@@ -41,6 +41,7 @@
 #include "../Core/player.h"
 #include "../Maths/matrix.h"
 #include "../ModelInfo/VehicleModelInfo.h"
+#include "../Modern/FreeAim.h"
 #include "../Objects/CutsceneObject.h"
 #include "../Objects/Object.h"
 #include "../Peds/Ped.h"
@@ -1889,7 +1890,8 @@ Int8 CRunningScript::ProcessCommands1600To1699(Int32 CurrCommand) {
     CollectParameters(1);
     pPlayer = &CWorld::Players[ScriptParams[0]];
     LatestCmpFlagResult = FALSE;
-    if (pPlayer->pPed->GetWeaponLockOnTarget()) {
+    if (pPlayer->pPed->GetWeaponLockOnTarget() ||
+        FreeAim::GetAimedEntity(pPlayer->pPed)) {
       LatestCmpFlagResult = TRUE;
     }
     UpdateCompareFlag(LatestCmpFlagResult);

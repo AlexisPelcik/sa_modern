@@ -432,6 +432,9 @@ const UserSettingsKey UserSettingsKeys[] = {
     {"Controls", "ModernDriving",
      "In a vehicle: 1 the accelerator and brake follow how far the trigger is "
      "pulled, the stick steers finely and the keys ease in; 0 PC's"},
+    {"Controls", "FreeAim",
+     "Guns on foot with the pad: 1 aim freely from where the player looks; 0 "
+     "PC's lock-on"},
     {"Controls", "WeaponWheel",
      "1 the previous-weapon control, held, shows every weapon to pick from; 0 "
      "it only changes to the previous one"},
@@ -1368,6 +1371,7 @@ const NamedKey NamedKeys[] = {
      1, "1"},
     {"ModernDriving", "Controls", "ModernDriving", false, NamedKey::BOOL, 0, 1,
      "1"},
+    {"FreeAim", "Controls", "FreeAim", false, NamedKey::BOOL, 0, 1, "1"},
     {"WeaponWheel", "Controls", "WeaponWheel", false, NamedKey::BOOL, 0, 1,
      "1"},
     {"WeaponWheelSlowMotion", "Controls", "WeaponWheelSlowMotion", false,

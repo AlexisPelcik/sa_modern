@@ -34,6 +34,7 @@
 #include "../Maths/matrix.h"
 #include "../ModelInfo/ModelInfo.h"
 #include "../ModelInfo/PedModelInfo.h"
+#include "../Modern/FreeAim.h"
 #include "../Modern/ModernControls.h"
 #include "../Modern/ModernMovement.h"
 #include "../Objects/DummyObject.h"
@@ -10952,7 +10953,13 @@ void CCam::Process_AimWeapon(const CVector &ThisCamsTarget,
     AlphaSpeed = 0.0f;
     BetaSpeed = 0.0f;
 
-    if (!CCamera::m_bUseMouse3rdPerson || pPed->GetWeaponLockOnTarget()) {
+    // aiming freely on foot (FreeAim.h) starts where the player looks, as with
+    // the mouse: PC's pad started at the ped's heading
+    const bool bKeepView =
+        CCamera::m_bUseMouse3rdPerson ||
+        (!pPed->m_nPedFlags.bInVehicle && !pPed->m_pAttachToEntity &&
+         FreeAim::NeverLocks((CPlayerPed *)pPed));
+    if (!bKeepView || pPed->GetWeaponLockOnTarget()) {
       Alpha = AIMWEAPON_SETTINGS[nAimType][AIMWEAPON_SET_ALPHA];
 
       if (pPed->m_nPedFlags.bInVehicle && pPed->m_pMyVehicle) {
@@ -14240,7 +14247,8 @@ void CCamera::CamControl() {
                  1.5f * (TheCamera.m_fPedZoomSmoothed + 2.0f))
           NeedToDoAJumpCutForGameCam = true;
 
-        if (TheCamera.m_bUseMouse3rdPerson)
+        if (TheCamera.m_bUseMouse3rdPerson ||
+            FreeAim::NeverLocks((CPlayerPed *)pTargetEntity))
           NeedToDoAJumpCutForGameCam = false;
       } else
         NeedToDoAJumpCutForGameCam = true;
@@ -14322,7 +14330,8 @@ void CCamera::CamControl() {
                   DEGTORAD(MAX_ANGLE_BEFORE_AIMWEAPON_JUMPCUT) ||
               !((CPed *)pTargetEntity)->GetIsStanding())
             JumpCutForSyphons = true;
-          if (TheCamera.m_bUseMouse3rdPerson) {
+          if (TheCamera.m_bUseMouse3rdPerson ||
+              FreeAim::NeverLocks((CPlayerPed *)pTargetEntity)) {
             JumpCutForSyphons = false;
             m_bJustCameOutOfGarage = true;
           }

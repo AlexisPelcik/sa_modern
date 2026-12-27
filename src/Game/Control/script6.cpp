@@ -23,6 +23,7 @@
 #include "../Core/player.h"
 #include "../FrontEnd/Frontend.h"
 #include "../ModelInfo/ModelInfo.h"
+#include "../Modern/FreeAim.h"
 #include "../Objects/CutsceneObject.h"
 #include "../Objects/Object.h"
 #include "../Peds/Ped.h"
@@ -656,7 +657,7 @@ Int8 CRunningScript::ProcessCommands1100To1199(Int32 CurrCommand) {
           LatestCmpFlagResult = TRUE;
       }
     }
-    if (TheCamera.m_bUseMouse3rdPerson &&
+    if (FreeAim::HasCrosshairTarget(pPlayer->pPed) &&
         pPlayer->pPed->GetPadFromPlayer()->GetTarget()) {
       if (pPlayer->pPed->m_pMouseLockOnRecruitPed &&
           pPlayer->pPed->m_pMouseLockOnRecruitPed == pPed)
@@ -674,6 +675,8 @@ Int8 CRunningScript::ProcessCommands1100To1199(Int32 CurrCommand) {
         if (pPlayer->pPed->GetWeaponLockOnTarget() == pObj)
           LatestCmpFlagResult = TRUE;
       }
+    } else if (pObj && FreeAim::GetAimedEntity(pPlayer->pPed) == pObj) {
+      LatestCmpFlagResult = TRUE;
     }
     UpdateCompareFlag(LatestCmpFlagResult);
     return 0;
