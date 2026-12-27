@@ -23,6 +23,7 @@
 #include "../Event/Events.h"
 #include "../Maths/Maths.h"
 #include "../Maths/matrix.h"
+#include "../Modern/FreeAim.h"
 #include "../Modern/ModernMovement.h"
 #include "../Peds/Ped.h"
 #include "../Peds/PedGroup.h"
@@ -227,7 +228,8 @@ void CTaskSimplePlayerOnFoot::ProcessPlayerWeapon(CPlayerPed *pPlayerPed) {
 
   if (pPad->WeaponJustDown(pPlayerPed) &&
       (pPlayerPed->GetWeaponLockOnTarget() ||
-       (CCamera::m_bUseMouse3rdPerson && pPlayerPed->m_pMouseLockOnRecruitPed)))
+       (FreeAim::HasCrosshairTarget(pPlayerPed) &&
+        pPlayerPed->m_pMouseLockOnRecruitPed)))
     pPlayerPed->PlayerHasJustAttackedSomeone();
 
   if (!pPlayerPed->m_pFire &&
@@ -584,7 +586,8 @@ void CTaskSimplePlayerOnFoot::ProcessPlayerWeapon(CPlayerPed *pPlayerPed) {
     if (pWeaponInfo->IsWeaponFlagSet(WEAPONINFO_CANAIM) &&
         !pPlayerPed->GetPlayerData()->m_bFreeAiming) {
       if (!pPlayerPed->GetWeaponLockOnTarget()) {
-        if (!CCamera::m_bUseMouse3rdPerson) {
+        // a gun on foot never locks on (FreeAim.h): it goes the mouse's way
+        if (!FreeAim::HasCrosshairTarget(pPlayerPed)) {
           // ME (#3296): libGTASA's nTargeting holds mobile's
           // CPad::GetEnterTargeting() (touch and joypad lock-on widgets); PC
           // tests the target press and the camera's byte here (lds9,
@@ -602,7 +605,7 @@ void CTaskSimplePlayerOnFoot::ProcessPlayerWeapon(CPlayerPed *pPlayerPed) {
                   PLAYER_LOCKON_BREAK_AIM_STICK) &&
              !CGameLogic::IsCoopGameGoingOn()) ||
             !pPlayerPed->GetWeaponLockOnTarget() ||
-            CCamera::m_bUseMouse3rdPerson == true ||
+            FreeAim::HasCrosshairTarget(pPlayerPed) ||
             (pPlayerPed->GetWeaponLockOnTarget() &&
              pPlayerPed->GetWeaponLockOnTarget()->GetIsTypePed() &&
              (!CPlayerPed::PedCanBeTargettedVehicleWise(
@@ -671,7 +674,7 @@ void CTaskSimplePlayerOnFoot::ProcessPlayerWeapon(CPlayerPed *pPlayerPed) {
                pWeaponInfo->IsWeaponFlagSet(WEAPONINFO_CANAIM) &&
                (pPad->ShiftTargetLeftJustDown() ||
                 pPad->ShiftTargetRightJustDown()) &&
-               !CCamera::m_bUseMouse3rdPerson) {
+               !FreeAim::HasCrosshairTarget(pPlayerPed)) {
       if (pPlayerPed->GetWeaponLockOnTarget()) {
         if (pPad->ShiftTargetLeftJustDown())
           pPlayerPed->FindNextWeaponLockOnTarget(
@@ -685,7 +688,7 @@ void CTaskSimplePlayerOnFoot::ProcessPlayerWeapon(CPlayerPed *pPlayerPed) {
     } else if (!pWeaponInfo->IsWeaponFlagSet(WEAPONINFO_ONLYFREEAIM) ||
                pPlayerPed->GetWeaponLockOnTarget() ||
                pPlayerPed->GetPlayerData()->m_bFreeAiming) {
-      if (CCamera::m_bUseMouse3rdPerson &&
+      if (FreeAim::HasCrosshairTarget(pPlayerPed) &&
           pPlayerPed->GetPlayerData()->m_bFreeAiming) {
         bool bUseCrosshair = true;
         if (pWeaponInfo->GetWeaponFireType() == FIRETYPE_MELEE)

@@ -122,6 +122,7 @@ Defaults but Screen and Graphics, which have none since #5817 (the user's reques
 | `Vibration` | Controller Setup's Vibration | `0`, `1` | `1` | `Vibration` |
 | `ModernMovement` | quicker movement on foot and the sprint held ([linux-port.md](linux-port.md#modern-movement); no menu row) | `0`, `1` | `1` | - |
 | `ModernDriving` | the pedals follow the triggers' pressure, finer steering ([linux-port.md](linux-port.md#modern-driving); no menu row) | `0`, `1` | `1` | - |
+| `FreeAim` | guns on foot with the pad aim freely, from where the player looks; `0` is PC's lock-on (no menu row) | `0`, `1` | `1` | - |
 | `WeaponWheel` | the weapon wheel ([linux-port.md](linux-port.md#weapon-wheel); no menu row) | `0`, `1` | `1` | - |
 | `WeaponWheelSlowMotion` | slow motion while the wheel is open, outside missions (no menu row) | `0`, `1` | `1` | - |
 
