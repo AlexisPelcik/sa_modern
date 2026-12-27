@@ -241,6 +241,9 @@ enum {
   // Display > Graphics' PS2 Visuals row, On or Off (sa.ini's PS2Visuals,
   // GetPS2Visuals; #5791), not PC's
   MENUOPT_ONOFF_PS2_VISUALS,
+  // Controller Setup's Pad Layout row, Modern, Classic or Custom
+  // (ModernControls.h), not PC's
+  MENUOPT_PAD_LAYOUT,
 };
 
 // what a menu entry shows (sMenuEntry's m_nTextType): Android's up to the

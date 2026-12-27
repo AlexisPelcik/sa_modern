@@ -33,6 +33,7 @@
 #include "../Maths/Maths.h"
 #include "../ModelInfo/ModelInfo.h"
 #include "../ModelInfo/VehicleModelInfo.h"
+#include "../Modern/ModernControls.h"
 #include "../Objects/Object.h"
 #include "../Objects/ObjectData.h"
 #include "../Peds/Ped.h"
@@ -5660,7 +5661,7 @@ bool CTaskSimpleGangDriveBy::MakeAbortable(CPed *pPed, const int iPriority,
       pPed->GetPlayerData()->m_bFreeAiming = true;
     if (pPed->IsPlayer())
       ((CPlayerPed *)pPed)->GetPlayerInfoForThisPlayerPed()->bCanDoDriveBy =
-          true;
+          ModernControls::ShootingEnded();
     if (m_pAnim) {
       if (!m_pAnim->IsFlagSet(ABA_FLAG_ISPLAYING) &&
           (m_pAnim->GetBlendDelta() > 0.0f ||
@@ -5678,6 +5679,11 @@ bool CTaskSimpleGangDriveBy::MakeAbortable(CPed *pPed, const int iPriority,
 }
 
 bool CTaskSimpleGangDriveBy::ProcessPed(CPed *pPed) {
+  if (pPed->IsPlayer() && !m_bIsFinished &&
+      ModernControls::ShootingShouldEnd(pPed)) {
+    MakeAbortable(pPed, ABORT_PRIORITY_URGENT, nullptr);
+    return true;
+  }
   CWeaponInfo *pWeaponInfo = CWeaponInfo::GetWeaponInfo(
       pPed->GetWeapon()->GetWeaponType(), pPed->GetWeaponSkill());
   if (pWeaponInfo && pWeaponInfo->GetWeaponFireType() != FIRETYPE_INSTANT_HIT)

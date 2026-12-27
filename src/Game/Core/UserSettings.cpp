@@ -422,6 +422,10 @@ const UserSettingsKey UserSettingsKeys[] = {
     {"Controls", "InvertPadLeftAxis", "0 or 1"},
     {"Controls", "InvertPadRightAxis", "0 or 1"},
     {"Controls", "Vibration", "1 the pad shakes, 0 it doesn't"},
+    {"Controls", "PadLayout",
+     "The pad's default controls (Controller Setup's Restore Defaults puts "
+     "them in place): 1 modern, L2 and R2 aim and"
+     " fire, brake and accelerate; 0 the PlayStation 2's"},
 #define BINDING(name) {"Bindings", #name, NULL}
     BINDING(PED_FIREWEAPON),
     BINDING(PED_FIREWEAPON_ALT),
@@ -1347,6 +1351,7 @@ const NamedKey NamedKeys[] = {
     {"MouseSmoothing", "Controls", "MouseSmoothing", false, NamedKey::NUMBER, 0,
      50, "0"},
     {"Vibration", "Controls", "Vibration", false, NamedKey::BOOL, 0, 1, "1"},
+    {"PadLayout", "Controls", "PadLayout", false, NamedKey::BOOL, 0, 1, "1"},
     {"SkipIntro", "Game", "SkipIntro", false, NamedKey::BOOL, 0, 1,
      "1"}, // on by default since #5683
     {"DiscordPresence", "Game", "DiscordPresence", false, NamedKey::BOOL, 0, 1,

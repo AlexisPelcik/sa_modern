@@ -21,6 +21,7 @@
 #include "../win/osw.h"
 
 #include "../../../port/linux/platform/portlog.h" // PortLog: the ports' log, written by its own thread (#5733)
+#include "../Modern/ModernControls.h"
 #include "../Renderer/PadGlyphs.h"
 
 CControllerConfigManager ControlsManager;
@@ -365,6 +366,17 @@ void CControllerConfigManager::InitDefaultControlConfigJoyPad(
   m_bJoyJustInitialised = true;
   if (NumButtons > JOYBUTTON_SIXTEEN)
     NumButtons = JOYBUTTON_SIXTEEN;
+
+  // The fork's default, L2 and R2 as triggers; PC's, below, is the PlayStation
+  // 2's. A pad with too few buttons for it keeps PC's
+  if (NumButtons == JOYBUTTON_SIXTEEN && ModernControls::IsModernLayout()) {
+    ModernControls::SetPadDefaults(
+        *this, AllValidWinJoys.JoyStickNum[0].wVendorID ==
+                       CONTROLLER_SPECIAL_JOY_VENDOR_ID &&
+                   AllValidWinJoys.JoyStickNum[0].wProductID ==
+                       CONTROLLER_SPECIAL_JOY_PRODUCT_ID);
+    return;
+  }
 
   if (AllValidWinJoys.JoyStickNum[0].wVendorID ==
           CONTROLLER_SPECIAL_JOY_VENDOR_ID &&
@@ -960,6 +972,8 @@ void CControllerConfigManager::AffectControllerStateOn_ButtonDown(
         AffectControllerStateOn_ButtonDown_VehicleAndThirdPersonOnly(
             ButtonPress, ControllerType, *ControllerToUpdate);
       } else {
+        if (ControllerType == JOY_STICK)
+          ModernControls::StopShooting();
         AffectControllerStateOn_ButtonDown_FirstAndThirdPersonOnly(
             ButtonPress, ControllerType, *ControllerToUpdate);
         if (InFirstPersonMode) {
@@ -981,22 +995,33 @@ void CControllerConfigManager::AffectControllerStateOn_ButtonDown(
 void CControllerConfigManager::AffectControllerStateOn_ButtonDown_Driving(
     RwInt32 ButtonPress, eControllerType ControllerType,
     CControllerState &ControllerToUpdate) {
+  // the modern layout's R1 shoots and turns an aircraft, and its L1 is
+  // shooting mode's (ModernControls.h)
+  const bool Shared =
+      ControllerType == JOY_STICK && ModernControls::ButtonsShared();
+  if (Shared)
+    ModernControls::DrivingButtonDown(ButtonPress, ControllerToUpdate);
+
   if (GetControllerKeyAssociatedWithAction(VEHICLE_FIREWEAPON,
-                                           ControllerType) == ButtonPress)
+                                           ControllerType) == ButtonPress &&
+      !(Shared && ModernControls::IsDrivingActionOff(VEHICLE_FIREWEAPON)))
     ControllerToUpdate.ButtonCircle = PAD_BUTTON_DOWN;
   if (GetControllerKeyAssociatedWithAction(VEHICLE_FIREWEAPON_ALT,
                                            ControllerType) == ButtonPress)
     ControllerToUpdate.LeftShoulder1 = PAD_BUTTON_DOWN;
   if (GetControllerKeyAssociatedWithAction(VEHICLE_LOOKBEHIND,
-                                           ControllerType) == ButtonPress) {
+                                           ControllerType) == ButtonPress &&
+      !(Shared && ModernControls::IsDrivingActionOff(VEHICLE_LOOKBEHIND))) {
     ControllerToUpdate.LeftShoulder2 = PAD_BUTTON_DOWN;
     ControllerToUpdate.RightShoulder2 = PAD_BUTTON_DOWN;
   }
   if (GetControllerKeyAssociatedWithAction(VEHICLE_LOOKLEFT, ControllerType) ==
-      ButtonPress)
+          ButtonPress &&
+      !(Shared && ModernControls::IsDrivingActionOff(VEHICLE_LOOKLEFT)))
     ControllerToUpdate.LeftShoulder2 = PAD_BUTTON_DOWN;
   if (GetControllerKeyAssociatedWithAction(VEHICLE_LOOKRIGHT, ControllerType) ==
-      ButtonPress)
+          ButtonPress &&
+      !(Shared && ModernControls::IsDrivingActionOff(VEHICLE_LOOKRIGHT)))
     ControllerToUpdate.RightShoulder2 = PAD_BUTTON_DOWN;
   if (GetControllerKeyAssociatedWithAction(VEHICLE_MOUSELOOK, ControllerType) ==
       ButtonPress)
@@ -3024,6 +3049,8 @@ int ReadBindingsFromUserSettings(
 // hand) is written whole, with the defaults in their place
 void LoadSavedControls() {
   ReadBindingsFromUserSettings(ControlsManager.ConfigurationForAction);
+  ModernControls::UpgradeSavedPadBindings();
+
   if (!UserSettingsHasMenuAndControls())
     FrontEndMenuManager.SaveSettings();
 }

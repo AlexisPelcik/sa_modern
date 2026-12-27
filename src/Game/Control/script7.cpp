@@ -34,6 +34,7 @@
 #include "../Maths/Vector2D.h"
 #include "../Maths/matrix.h"
 #include "../ModelInfo/VehicleModelInfo.h"
+#include "../Modern/ModernControls.h"
 #include "../Objects/CutsceneObject.h"
 #include "../Objects/Object.h"
 #include "../Peds/Ped.h"
@@ -647,6 +648,7 @@ Int8 CRunningScript::ProcessCommands1200To1299(Int32 CurrCommand) {
       pPlayer->bCanDoDriveBy = true;
     else
       pPlayer->bCanDoDriveBy = false;
+    ModernControls::ScriptAllowsDriveBy(ScriptParams[1] != 0);
     return 0;
   case COMMAND_CREATE_SWAT_ROPE: {
     CollectParameters(5);

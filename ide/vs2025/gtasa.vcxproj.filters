@@ -91,6 +91,9 @@
     <Filter Include="src\Game\ModelInfo">
       <UniqueIdentifier>{5923118C-BE77-566E-9531-66C230F36371}</UniqueIdentifier>
     </Filter>
+    <Filter Include="src\Game\Modern">
+      <UniqueIdentifier>{B86BB2C4-36E9-5626-83B8-8FAE72ABEA95}</UniqueIdentifier>
+    </Filter>
     <Filter Include="src\Game\Network">
       <UniqueIdentifier>{8AD699E1-ED33-5CD6-AB80-BEE988F96796}</UniqueIdentifier>
     </Filter>
@@ -533,6 +536,9 @@
     </ClCompile>
     <ClCompile Include="..\..\src\Game\Core\UserSettings.cpp">
       <Filter>src\Game\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\Game\Modern\ModernControls.cpp">
+      <Filter>src\Game\Modern</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\Game\Core\PS2Assets.cpp">
       <Filter>src\Game\Core</Filter>

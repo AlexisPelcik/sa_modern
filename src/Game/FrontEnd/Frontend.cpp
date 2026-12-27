@@ -33,6 +33,7 @@ int32 AntiAliasingInUse(); // Frontend_PC.cpp's: the Antialiasing row's value in
 #include "../Effects/fx.h"
 #include "../Maths/Maths.h"
 #include "../Maths/Rect.h"
+#include "../Modern/ModernControls.h"
 #include "../Peds/PlayerPed.h"
 #include "../Renderer/Streaming.h"
 #include "../Renderer/font.h"
@@ -1028,6 +1029,10 @@ void CMenuManager::DrawStandardMenus(bool8 DrawingCurrentScreen) {
           pMainString = TheText.Get("FEC_MOU");
         else
           pMainString = TheText.Get("FEJ_TIT");
+      } else if (aScreens[CurrentScreen].m_aEntries[OptionLoop].m_nAction ==
+                 MENUOPT_PAD_LAYOUT) {
+        AsciiToGxtChar("Pad Layout", gGxtString);
+        pMainString = gGxtString;
       } else
         pMainString = TheText.Get(
             aScreens[CurrentScreen].m_aEntries[OptionLoop].m_szName);
@@ -1159,6 +1164,10 @@ void CMenuManager::DrawStandardMenus(bool8 DrawingCurrentScreen) {
           pExtraString = TheText.Get("FEM_ON");
         else
           pExtraString = TheText.Get("FEM_OFF");
+        break;
+      case MENUOPT_PAD_LAYOUT:
+        AsciiToGxtChar(ModernControls::LayoutName(), PrintString);
+        pExtraString = PrintString;
         break;
       // the PlayStation 2 menu style's Controller page (#5680), whose rows PC's
       // table doesn't have: the PS2's texts for them (0x2351D8, 0x235238)
