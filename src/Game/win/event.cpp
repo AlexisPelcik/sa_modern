@@ -12,6 +12,7 @@
 
 #include "../Core/Screenshot.h" // not PC's: F12's screenshots (#5829)
 #include "../FrontEnd/Frontend.h"
+#include "../Modern/ModernControls.h"
 
 // Android's (event.cpp:6); nothing on PC reads it
 RwInt32 LastFiveKeyPresses[5];
@@ -600,6 +601,9 @@ static RsEventStatus HandlePadButtonDown(RwInt32 *pPadID) {
       ControlsManager.UpdateJoyInConfigMenus_ButtonDown(JoyButtonPressed,
                                                         PadID);
   }
+
+  if (!FrontEndMenuManager.m_bMenuActive && !UsingDebugPad)
+    ModernControls::PedalPressure(CPad::GetPad(0)->PCTempJoyState);
 
   return rsEVENTPROCESSED;
 }

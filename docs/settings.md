@@ -120,6 +120,9 @@ Defaults but Screen and Graphics, which have none since #5817 (the user's reques
 | `MouseSmoothing` | milliseconds the mouse's movement is spread over (no menu row) | `0` (none) to `50` | `0` | `MouseSmoothing` |
 | `InvertPadLeftX`, `InvertPadLeftY`, `InvertPadRightX`, `InvertPadRightY`, `InvertPadLeftAxis`, `InvertPadRightAxis` | Joypad Settings' inversions | `0`, `1` | `0` | gta_sa.set |
 | `Vibration` | Controller Setup's Vibration | `0`, `1` | `1` | `Vibration` |
+| `ModernMovement` | quicker movement on foot and the sprint held ([linux-port.md](linux-port.md#modern-movement); no menu row) | `0`, `1` | `1` | - |
+| `WeaponWheel` | the weapon wheel ([linux-port.md](linux-port.md#weapon-wheel); no menu row) | `0`, `1` | `1` | - |
+| `WeaponWheelSlowMotion` | slow motion while the wheel is open, outside missions (no menu row) | `0`, `1` | `1` | - |
 
 ### `[Bindings]`
 

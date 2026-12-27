@@ -30,6 +30,8 @@
 #include "../ModelInfo/PedModelInfo.h"
 #include "../ModelInfo/VehicleModelInfo.h"
 #include "../ModelInfo/WeaponModelInfo.h"
+#include "../Modern/ModernMovement.h"
+#include "../Modern/WeaponWheel.h"
 #include "../Objects/CutsceneObject.h"
 #include "../Objects/Object.h"
 #include "../Renderer/Sprite.h"
@@ -732,7 +734,10 @@ void CPlayerPed::SetRealMoveAnim() {
           (RpClump *)m_pRwObject, m_motionAnimGroup, ANIM_STD_IDLE, 8.0f);
     pIdle->SetBlendAmount(0.0f);
     pIdle->SetBlendDelta(8.0f);
-  } else if (GetPlayerData()->m_moveBlendRatio == 0.0f && pSprint == nullptr) {
+  } else if (GetPlayerData()->m_moveBlendRatio == 0.0f &&
+             (pSprint == nullptr || ModernMovement::IsStickMoving(this))) {
+    // with ModernMovement a sprint stops as a run does, without PC's slide
+    // (ANIM_STD_RUNSTOP1 and 2)
     if (GetPadFromPlayer()->GetForceCameraBehindPlayer() &&
         GetPadFromPlayer()->AimWeaponLeftRight(nullptr) &&
         TheCamera.Cams[TheCamera.ActiveCam].Mode == CCam::MODE_FOLLOWPED) {
@@ -760,7 +765,8 @@ void CPlayerPed::SetRealMoveAnim() {
         delete pIdle;
     } else if (pIdle == nullptr)
       CAnimManager::BlendAnimation((RpClump *)m_pRwObject, m_motionAnimGroup,
-                                   ANIM_STD_IDLE, 4.0f);
+                                   ANIM_STD_IDLE,
+                                   ModernMovement::StopBlendDelta(this, 4.0f));
 
     if (GetPlayerData()->m_fSprintEnergy < 0.0f &&
         !GetPedIntelligence()->GetTaskFighting() &&
@@ -832,6 +838,8 @@ void CPlayerPed::SetRealMoveAnim() {
       pRun->SetBlendAmount(0.0f);
     }
 
+    if (pStartWalk && ModernMovement::IsStickMoving(this))
+      pStartWalk->SetSpeed(ModernMovement::StartWalkSpeed(this));
     if (pStartWalk &&
         (!pStartWalk->IsFlagSet(ABA_FLAG_ISPLAYING) ||
          pStartWalk->GetCurrentTime() + pStartWalk->GetTimeStep() >=
@@ -997,6 +1005,11 @@ void CPlayerPed::ProcessPlayerWeapon(CPad *pPad) {}
 void CPlayerPed::ProcessWeaponSwitch(CPad *pPad) {
   if (!CDarkel::FrenzyOnGoing() && m_pAttachToEntity == nullptr &&
       !GetPedIntelligence()->GetTaskJetPack()) {
+    // the weapon wheel's, also with a gun aimed (WeaponWheel.h)
+    const int WheelSlot = WeaponWheel::TakeChoice(this);
+    if (WheelSlot >= 0)
+      GetPlayerData()->m_nChosenWeapon = WheelSlot;
+
     if (GetWeaponLockOnTarget() == nullptr && !GetPlayerData()->m_bFreeAiming &&
         !GetPlayerData()->m_bDontAllowWeaponChange &&
         !GetPlayerData()->m_bInVehicleDontAllowWeaponChange) {
@@ -1034,7 +1047,7 @@ void CPlayerPed::ProcessWeaponSwitch(CPad *pPad) {
             GetPlayerData()->m_nChosenWeapon++;
           }
         }
-      } else if (pPad->CycleWeaponLeftJustDown()) {
+      } else if (WeaponWheel::PreviousWeaponTapped(pPad)) {
         if (TheCamera.PlayerWeaponMode.Mode != CCam::MODE_M16_1STPERSON &&
             TheCamera.PlayerWeaponMode.Mode != CCam::MODE_SNIPER &&
             TheCamera.PlayerWeaponMode.Mode != CCam::MODE_ROCKETLAUNCHER &&
@@ -2687,7 +2700,11 @@ float CPlayerPed::ControlButtonSprint(eSprintType nSprintType) {
        GetPlayerData()->m_fSprintEnergy > 0.0f))
     bCanSprint = true;
 
-  if (pPad->SprintJustDown() && bCanSprint) {
+  const float HeldCounter =
+      ModernMovement::HeldSprintCounter(this, nSprintType);
+  if (HeldCounter > 0.0f && pPad->GetSprint() && bCanSprint) {
+    GetPlayerData()->m_fSprintControlCounter = HeldCounter;
+  } else if (pPad->SprintJustDown() && bCanSprint) {
     // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's
     // Fixes page). The frame the sprint button goes down adds the tap and skips
     // that frame's hold subtraction (fHoldSub a time step, below), so a tap is

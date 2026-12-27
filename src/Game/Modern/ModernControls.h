@@ -52,6 +52,11 @@ bool IsDrivingActionOff(e_ControllerAction Action);
 // A pad button held in a vehicle, with ButtonsShared, for each frame it's held
 void DrivingButtonDown(RwInt32 Button, CControllerState &State);
 
+// Once a frame after the buttons: the accelerator and the brake as far as their
+// trigger is pulled, 0 to 255, as the PlayStation 2's pressure-sensitive
+// buttons gave them. A pedal on a button without pressure stays all or nothing
+void PedalPressure(CControllerState &State);
+
 // ---- shooting mode, L1's ----
 
 // Whether the player at the wheel should start aiming (CTaskSimpleCarDrive)

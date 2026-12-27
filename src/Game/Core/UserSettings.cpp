@@ -426,6 +426,15 @@ const UserSettingsKey UserSettingsKeys[] = {
      "The pad's default controls (Controller Setup's Restore Defaults puts "
      "them in place): 1 modern, L2 and R2 aim and"
      " fire, brake and accelerate; 0 the PlayStation 2's"},
+    {"Controls", "ModernMovement",
+     "On foot: 1 quicker starts, turns and stops, the sprint held instead of "
+     "tapped and round stick dead zones; 0 PC's"},
+    {"Controls", "WeaponWheel",
+     "1 the previous-weapon control, held, shows every weapon to pick from; 0 "
+     "it only changes to the previous one"},
+    {"Controls", "WeaponWheelSlowMotion",
+     "1 the game slows down while the weapon wheel is open, outside missions; "
+     "0 it doesn't"},
 #define BINDING(name) {"Bindings", #name, NULL}
     BINDING(PED_FIREWEAPON),
     BINDING(PED_FIREWEAPON_ALT),
@@ -1352,6 +1361,12 @@ const NamedKey NamedKeys[] = {
      50, "0"},
     {"Vibration", "Controls", "Vibration", false, NamedKey::BOOL, 0, 1, "1"},
     {"PadLayout", "Controls", "PadLayout", false, NamedKey::BOOL, 0, 1, "1"},
+    {"ModernMovement", "Controls", "ModernMovement", false, NamedKey::BOOL, 0,
+     1, "1"},
+    {"WeaponWheel", "Controls", "WeaponWheel", false, NamedKey::BOOL, 0, 1,
+     "1"},
+    {"WeaponWheelSlowMotion", "Controls", "WeaponWheelSlowMotion", false,
+     NamedKey::BOOL, 0, 1, "1"},
     {"SkipIntro", "Game", "SkipIntro", false, NamedKey::BOOL, 0, 1,
      "1"}, // on by default since #5683
     {"DiscordPresence", "Game", "DiscordPresence", false, NamedKey::BOOL, 0, 1,

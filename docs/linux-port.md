@@ -1861,7 +1861,7 @@ Controller Setup, and `Pad.cpp` still sees a PlayStation 2 pad.
 | | On foot | Vehicle | Aircraft |
 |---|---|---|---|
 | L2 / R2 | aim / fire | brake / accelerate | the same |
-| L1 / R1 | previous / next weapon | shooting mode on and off / shoot | turn left / right |
+| L1 / R1 | previous / next weapon; L1 held, the weapon wheel | shooting mode on and off / shoot | turn left / right |
 | Cross | sprint | handbrake | the same |
 | Circle | answer the phone | look behind | fire |
 | Square | jump | second fire (a BMX's hop) | second fire (guns) |
@@ -1883,6 +1883,38 @@ Controller Setup, and `Pad.cpp` still sees a PlayStation 2 pad.
   the pad's bindings at once, the keyboard's and mouse's untouched. Custom bindings can be gone back to until the game
   is closed. The row's text is English in every language: the texts are another repository's.
 - A pad with fewer than 16 buttons keeps PC's defaults.
+
+### Weapon wheel
+
+`src/Game/Modern/WeaponWheel.cpp`; `WeaponWheel=0` in `sa.ini`'s `[Controls]` turns it off. Holding the previous-weapon
+control on foot for 0.2 s (L1, Q, or L2 in the classic layout) shows the weapons the player has. The right stick, the
+mouse, the number keys (the first weapon shown is 1) or the next-weapon control pick one, and letting go takes it.
+
+- A tap still changes to the previous weapon, as the button comes up instead of as it goes down.
+- While it's open the camera stays still and nothing fires; what's held as it closes counts again once let go of.
+- Directions are the screen's: the camera's inversions (Joypad Settings, Invert Mouse) don't turn the wheel over.
+- It opens while aiming, also on a lock-on, but not where the weapon can't be changed: a script's ban, a frenzy, goggles,
+  the jet pack, a scope, a vehicle, two players.
+- The game slows to 0.3 of its speed while it's open, never on a mission. `WeaponWheelSlowMotion=0` turns that off.
+- Weapon names are English in every language: the texts don't have them all.
+
+### Modern movement
+
+`src/Game/Modern/ModernMovement.cpp`; `ModernMovement=0` in `[Controls]` gives PC's movement and sticks back. The
+animations are PC's, so walking and running speeds are too.
+
+| On foot, at 30 fps | PC | Modern |
+|---|---|---|
+| Standing to running | 0.63 s | 0.37 s |
+| Turning round | 0.43 s | 0.30 s |
+| Stopping from a run | 0.98 m | 0.78 m |
+| Stopping from a sprint | 2.5 m, 0.9 s | 1.5 m, 0.17 s |
+| Sprint button held | 9.6 m/s | 11.1 m/s, PC's speed when tapped 5 times a second |
+
+- Holding sprint uses stamina as those taps do, half as fast as PC's held button. It counts for swimming, not for a BMX.
+- On foot the sticks have round dead zones (0.2 left, 0.15 right) in place of 0.3 on each axis.
+- The right stick turns the camera on foot in the Mouse + Keys configuration too, where PC ignores it. Up looks down, as
+  PC's Joypad configuration has it; Joypad Settings' inversion changes both.
 
 ### Movies (`port/linux/movie/`)
 

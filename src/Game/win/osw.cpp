@@ -41,6 +41,7 @@
 #include "../Core/UserSettings.h"
 #include "../FrontEnd/Frontend.h"
 #include "../FrontEnd/loadingscreen.h"
+#include "../Modern/ModernMovement.h"
 #include "../RwStuff/MemoryMgr.h"
 #include "../RwStuff/setup.h"
 #include "../SaveLoad/GenericGameStorage.h"
@@ -2987,7 +2988,10 @@ int CapturePad(unsigned int padID) {
 
   CPad *pPad = CPad::GetPad(padID);
 
-  if (fabs(padX1) > 0.3f) {
+  const float fDeadZone =
+      ModernMovement::ShapeSticks(padID, padX1, padY1, padX2, padY2);
+
+  if (fabs(padX1) > fDeadZone) {
     if (FrontEndMenuManager.m_PrefsJoyLeftXInvert) {
       padX1 = -padX1;
     }
@@ -2999,7 +3003,7 @@ int CapturePad(unsigned int padID) {
     }
   }
 
-  if (fabs(padY1) > 0.3f) {
+  if (fabs(padY1) > fDeadZone) {
     if (FrontEndMenuManager.m_PrefsJoyLeftYInvert) {
       padY1 = -padY1;
     }
@@ -3011,7 +3015,7 @@ int CapturePad(unsigned int padID) {
     }
   }
 
-  if (fabs(padX2) > 0.3f) {
+  if (fabs(padX2) > fDeadZone) {
     if (FrontEndMenuManager.m_PrefsJoyRightXInvert) {
       padX2 = -padX2;
     }
@@ -3023,7 +3027,7 @@ int CapturePad(unsigned int padID) {
     }
   }
 
-  if (fabs(padY2) > 0.3f) {
+  if (fabs(padY2) > fDeadZone) {
     if (FrontEndMenuManager.m_PrefsJoyRightYInvert) {
       padY2 = -padY2;
     }

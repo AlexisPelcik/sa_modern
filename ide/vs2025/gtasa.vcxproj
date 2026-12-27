@@ -345,6 +345,8 @@
     <ClCompile Include="..\..\src\Game\Core\Screenshot.cpp" />
     <ClCompile Include="..\..\src\Game\Core\UserSettings.cpp" />
     <ClCompile Include="..\..\src\Game\Modern\ModernControls.cpp" />
+    <ClCompile Include="..\..\src\Game\Modern\ModernMovement.cpp" />
+    <ClCompile Include="..\..\src\Game\Modern\WeaponWheel.cpp" />
     <ClCompile Include="..\..\src\Game\Core\PS2Assets.cpp" />
     <ClCompile Include="..\..\src\Game\SaveLoad\SaveTranslation.cpp" />
     <ClCompile Include="..\..\src\Game\SaveLoad\SaveTranslationCore.cpp" />

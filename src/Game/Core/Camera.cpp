@@ -35,6 +35,7 @@
 #include "../ModelInfo/ModelInfo.h"
 #include "../ModelInfo/PedModelInfo.h"
 #include "../Modern/ModernControls.h"
+#include "../Modern/ModernMovement.h"
 #include "../Objects/DummyObject.h"
 #include "../Objects/Object.h"
 #include "../Peds/Ped.h"
@@ -11860,11 +11861,13 @@ void CCam::Process_FollowPed_SA(const CVector &ThisCamsTarget,
   if (CMaths::Abs(fBetaSpeedAtReference) < fPedBetaSpeedMin)
     BetaSpeed = 0.0f;
 
+  float StickTurnAlpha = 0.0f; // the pad's, beside the mouse's
   if (CCamera::m_bUseMouse3rdPerson && !pPad->DisablePlayerControls) {
     StickBetaOffset = (pPad->GetAmountMouseMoved().x * -2.5f) *
                       (FOV / CAM_LOOK_RATE_FOV) * CCamera::m_fMouseAccelHorzntl;
     Beta += StickBetaOffset;
     BetaSpeed = 0.0f;
+    ModernMovement::AddStickTurn(pPad, FOV, StickTurnAlpha, Beta);
   } else {
     Beta += CTimer::GetTimeStep() * BetaSpeed;
   }
@@ -11909,7 +11912,7 @@ void CCam::Process_FollowPed_SA(const CVector &ThisCamsTarget,
     }
 
     AlphaSpeed = 0.0f;
-    Alpha += StickAlphaOffset;
+    Alpha += StickAlphaOffset + StickTurnAlpha;
   } else {
     Alpha += fTargetDiff;
   }
