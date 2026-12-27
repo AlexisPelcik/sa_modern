@@ -34,6 +34,7 @@
 #include "../Maths/matrix.h"
 #include "../ModelInfo/ModelInfo.h"
 #include "../ModelInfo/PedModelInfo.h"
+#include "../Modern/ModernControls.h"
 #include "../Objects/DummyObject.h"
 #include "../Objects/Object.h"
 #include "../Peds/Ped.h"
@@ -291,6 +292,9 @@ bool gPlayerPedVisible = true;
 int8 gbCineyCamMessageDisplayed = 2;
 static int32 DirectionIsLooking = LOOKING_FORWARD;
 static int32 gLastCamMode = -1;
+// the car camera about to start comes out of the fork's shooting mode
+// (ModernControls.h), and keeps its view
+static bool gbKeepAimView = false;
 static uint32 gLastTime2PlayerCameraWasOK = 0;
 static uint32 gLastTime2PlayerCameraCollided = 0;
 // the original's top-of-file declarations (its DWARF's lines 169-377), in
@@ -5769,6 +5773,8 @@ void CCamera::SetZoomValueCamStringScript(Int16 ZoomVal) {
 // where Android adds PI and the offset unconditionally
 void CCamera::StartTransition(Int16 Mode) {
   Int16 nOldMode = Cams[ActiveCam].Mode;
+  gbKeepAimView = nOldMode == CCam::MODE_AIMWEAPON_FROMCAR &&
+                  ModernControls::ButtonsShared();
 
   m_bItsOkToLookJustAtThePlayer = false;
   m_bUseTransitionBeta = false;
@@ -10965,6 +10971,15 @@ void CCam::Process_AimWeapon(const CVector &ThisCamsTarget,
         }
       }
     }
+
+    // the fork's shooting mode (ModernControls.h) keeps the view the player
+    // has. PC's drive-by starts at the car's heading, and its idle count above
+    // starts run out, so the aim turned there at once
+    if (nAimType != AIMWEAPON_ONFOOT && ModernControls::IsShooting()) {
+      Beta = CMaths::ATan2(-Front.x, Front.y) - HALFPI;
+      Alpha = CMaths::ASin(CLAMP(Front.z, -1.0f, 1.0f));
+      ACQUIRED_FREEAIM_INCAR_IDLE_COUNTER = 0;
+    }
   }
 
   if (CTheScripts::fCameraHeadingStepWhenPlayerIsAttached > 0.0) {
@@ -11201,6 +11216,12 @@ void CCam::Process_AimWeapon(const CVector &ThisCamsTarget,
       else if (!CPad::GetPad(0)->GetWeapon((CPlayerPed *)pPed))
         ACQUIRED_FREEAIM_INCAR_IDLE_COUNTER +=
             CTimer::GetTimeElapsedInMilliseconds();
+
+      // shooting mode's aim only goes back behind a vehicle that moves, as the
+      // car camera does (Process_FollowCar_SA, whose speed this is)
+      if (ModernControls::IsShooting() &&
+          pPed->m_pMyVehicle->GetMoveSpeed().Magnitude2D() <= 0.02f)
+        ACQUIRED_FREEAIM_INCAR_IDLE_COUNTER = 0;
 
       if (ACQUIRED_FREEAIM_INCAR_IDLE_COUNTER > ACQUIRED_FREEAIM_STATIC_LIM_A) {
         ACQUIRED_FREEAIM_DIRECTION = false;
@@ -12174,6 +12195,8 @@ void CCam::Process_FollowCar_SA(const CVector &ThisCamsTarget,
       FOV = DEFAULT_FOV;
   }
 
+  const bool bFromShooting = ResetStatics && gbKeepAimView;
+  gbKeepAimView = false;
   if (ResetStatics || TheCamera.m_bCamDirectlyBehind ||
       TheCamera.m_bCamDirectlyInFront) {
     ResetStatics = false;
@@ -12181,7 +12204,11 @@ void CCam::Process_FollowCar_SA(const CVector &ThisCamsTarget,
     m_bCollisionChecksOn = true;
     TheCamera.m_bResetOldMatrix = true;
 
-    if (!TheCamera.m_bJustCameOutOfGarage && !bScriptSetAngles) {
+    // out of the fork's shooting mode the view stays too, where PC's goes
+    // behind the car: Beta and Alpha are still the aim's
+    if (bFromShooting)
+      Alpha += fCamAlpha;
+    else if (!TheCamera.m_bJustCameOutOfGarage && !bScriptSetAngles) {
       Alpha = 0.0f;
       Beta = pVehicle->GetHeading() - HALFPI;
       if (TheCamera.m_bCamDirectlyInFront)
@@ -12201,7 +12228,9 @@ void CCam::Process_FollowCar_SA(const CVector &ThisCamsTarget,
     m_aTargetHistoryPos[1] = vecTargetCoords - fCamDistance * Front;
     m_nCurrentHistoryPoints = 0;
 
-    if (!TheCamera.m_bJustCameOutOfGarage && !bScriptSetAngles) {
+    if (bFromShooting)
+      Alpha -= fCamAlpha;
+    else if (!TheCamera.m_bJustCameOutOfGarage && !bScriptSetAngles) {
       Alpha = -fCamAlpha;
     }
   }

@@ -1853,6 +1853,37 @@ sensitivity and inversion, the pad's axes and its default buttons, and the menu'
   manager (#4666). Tests run the game in a `bwrap` sandbox with its own `/dev` (no `/dev/input`, no hidraw) and no udev database, so a test
   never sees or opens a real device (`xvfb-check.py` does by default).
 
+### Modern pad layout
+
+This fork's default joypad bindings (`src/Game/Modern/ModernControls.cpp`). They're ordinary bindings, shown and changed in
+Controller Setup, and `Pad.cpp` still sees a PlayStation 2 pad.
+
+| | On foot | Vehicle | Aircraft |
+|---|---|---|---|
+| L2 / R2 | aim / fire | brake / accelerate | the same |
+| L1 / R1 | previous / next weapon | shooting mode on and off / shoot | turn left / right |
+| Cross | sprint | handbrake | the same |
+| Circle | answer the phone | look behind | fire |
+| Square | jump | second fire (a BMX's hop) | second fire (guns) |
+| Triangle | enter | leave | leave |
+| L3 / R3 | crouch / look behind | horn / missions | the same |
+
+- **Shooting mode** is `CTaskSimpleGangDriveBy`, the drive-by of PC's own cheat: the right stick aims, the car still
+  drives. It needs an SMG with ammunition, and ends on L1, on leaving the vehicle, without ammunition, when the player's
+  controls are taken, and on a script's `SET_PLAYER_CAN_DO_DRIVE_BY 0`, which stays in force after it.
+- **The view stays** as shooting mode goes on and off: the aim starts where the player looks, and the car camera takes over
+  where they aimed. The aim goes back behind the vehicle only while it moves and the stick is left alone for 2 to 5 s
+  (PC's times), as the car camera does.
+- It goes by the bindings, not the setting: only when one button both fires and looks right in a vehicle. Other
+  bindings do what PC has them do. The keyboard and mouse are unchanged.
+- **`PadLayout`** in `sa.ini`'s `[Controls]` picks the defaults: `1` modern, `0` the PlayStation 2's. A `sa.ini` without
+  it that has exactly the PlayStation 2's bindings gets the modern ones once; a player's own bindings are kept, and
+  Restore Defaults puts the layout in place (the keyboard's and mouse's defaults too).
+- **Pad Layout**, in Controller Setup (on the Controller page in the PS2 menu style), shows Modern, Classic (the PlayStation 2's) or Custom, by the bindings, and changes
+  the pad's bindings at once, the keyboard's and mouse's untouched. Custom bindings can be gone back to until the game
+  is closed. The row's text is English in every language: the texts are another repository's.
+- A pad with fewer than 16 buttons keeps PC's defaults.
+
 ### Movies (`port/linux/movie/`)
 
 osw.cpp's movie player runs as it is in `osw_linux.cpp` (#4462): `CreateVideoPlayer` builds a DirectShow filter graph

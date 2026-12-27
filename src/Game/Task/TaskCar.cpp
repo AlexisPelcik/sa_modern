@@ -44,6 +44,7 @@
 #include "../FrontEnd/hud.h"
 #include "../ModelInfo/ModelInfo.h"
 #include "../ModelInfo/VehicleModelInfo.h"
+#include "../Modern/ModernControls.h"
 #include "../Peds/Ped.h"
 #include "../Peds/PedGeometryAnalyser.h"
 #include "../Peds/PedGroup.h"
@@ -3060,7 +3061,10 @@ bool CTaskSimpleCarDrive::ProcessPed(CPed *pPed) {
   if (pPed->IsPlayer() && m_pTargetVehicle->pDriver == pPed) {
     CPad *pPad = ((CPlayerPed *)pPed)->GetPadFromPlayer();
 
-    if (CCheat::IsCheatActive(CCheat::DRIVEBY_CHEAT) &&
+    // L1's shooting mode is the cheat's drive-by (ModernControls.h)
+    const bool ShootingMode =
+        ModernControls::WantsToShootFromCar(pPed, m_pTargetVehicle);
+    if ((CCheat::IsCheatActive(CCheat::DRIVEBY_CHEAT) || ShootingMode) &&
         pPed->m_WeaponSlots[WEAPONSLOT_TYPE_SMG].m_eWeaponType !=
             WEAPONTYPE_UNARMED &&
         pPed->m_WeaponSlots[WEAPONSLOT_TYPE_SMG].m_nAmmoTotal > 0 &&
@@ -3068,6 +3072,8 @@ bool CTaskSimpleCarDrive::ProcessPed(CPed *pPed) {
       CTask *pTask = new CTaskSimpleGangDriveBy(
           nullptr, nullptr, CAR_DRIVE_GANG_DRIVEBY_ABORT_RANGE,
           CAR_DRIVE_GANG_DRIVEBY_FREQUENCY, DRIVEBY_AI_ALL_DIRN, false);
+      if (ShootingMode)
+        ModernControls::ShootingStarted();
       CEventScriptCommand eventScriptCommand(TASK_PRIORITY_PRIMARY, pTask,
                                              false);
       pPed->GetPedIntelligence()->AddEvent(eventScriptCommand, false);

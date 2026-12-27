@@ -507,7 +507,11 @@ sMenuScreen aScreensPC[NUM_MENU_SCREENS] = {
          // down a row to keep PC's spacing
          {MENUOPT_ONOFF_VIBRATION, "FEC_VIB", TI_OPTION,
           SCR_CONTROLLER_CONFIG_PC, 57, 255, MENU_ALIGN_LEFT},
-         {MENUOPT_JUMP, "FET_DEF", TI_ENTER, SCR_DEFAULT_CONTROLS, 320, 300,
+         // nor this one: the pad's layout (ModernControls.h). No GXT has its
+         // label, which DrawStandardMenus writes itself
+         {MENUOPT_PAD_LAYOUT, "FEC_PLY", TI_OPTION, SCR_CONTROLLER_CONFIG_PC,
+          57, 285, MENU_ALIGN_LEFT},
+         {MENUOPT_JUMP, "FET_DEF", TI_ENTER, SCR_DEFAULT_CONTROLS, 320, 325,
           MENU_ALIGN_CENTRE},
          {MENUOPT_BACK, "FEDS_TB", TI_ENTER, 0, 0, 0, MENU_ALIGN_CENTRE},
      }},

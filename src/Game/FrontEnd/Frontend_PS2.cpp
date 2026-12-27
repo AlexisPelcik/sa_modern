@@ -200,12 +200,17 @@ static const PS2Page PS2Pages[] = {
       SCR_MAIN,
       4,
       {
+          // four rows where the PS2 has three 30 apart from 95: 24 apart, to
+          // end above the controller's texts. Pad Layout isn't the PS2's: the
+          // pad's layout, which the controller below shows
           {MENUOPT_ONOFF_CONTDISPLAY, "FEC_CDP", TI_OPTION, SCR_PS2_CONTROLS,
-           57, 95, MENU_ALIGN_LEFT},
-          {MENUOPT_ONOFF_VIBRATION, "FEC_VIB", TI_OPTION, SCR_PS2_CONTROLS, 0,
-           0, MENU_ALIGN_LEFT},
+           57, 90, MENU_ALIGN_LEFT},
+          {MENUOPT_PAD_LAYOUT, "FEC_PLY", TI_OPTION, SCR_PS2_CONTROLS, 57, 114,
+           MENU_ALIGN_LEFT},
+          {MENUOPT_ONOFF_VIBRATION, "FEC_VIB", TI_OPTION, SCR_PS2_CONTROLS, 57,
+           138, MENU_ALIGN_LEFT},
           {MENUOPT_ONOFF_INVERT_CONTROLS, "FEC_ILU", TI_OPTION,
-           SCR_PS2_CONTROLS, 0, 0, MENU_ALIGN_LEFT},
+           SCR_PS2_CONTROLS, 57, 162, MENU_ALIGN_LEFT},
           {MENUOPT_JUMP, "FEO_CON", TI_ENTER, SCR_CONTROLLER_CONFIG_PC, 57, 352,
            MENU_ALIGN_LEFT},
       }}},
@@ -269,7 +274,7 @@ static void BuildScreensPS2() {
   SetParent(SCR_DELETEGAME, SCR_GAME, 2);
   SetParent(SCR_QUIT, SCR_GAME, 3);
   SetParent(SCR_AUDIO_MP3, SCR_AUDIO, 4);
-  SetParent(SCR_CONTROLLER_CONFIG_PC, SCR_PS2_CONTROLS, 3);
+  SetParent(SCR_CONTROLLER_CONFIG_PC, SCR_PS2_CONTROLS, 4);
   // Display's pages (#5683) go back to the Display page's rows, as PC's go back
   // to Display Setup's
   for (Int32 i = 0; i < (Int32)(sizeof(PS2SubPages) / sizeof(PS2SubPages[0]));
@@ -281,17 +286,18 @@ static void BuildScreensPS2() {
   // Setup has none, as PC's before #5638: its row is taken out and Restore
   // Defaults goes back to PC's place (the user's choice, 2026-12-14: one
   // Vibration row in each style)
+  // Pad Layout is the Controller page's too
   sMenuEntry *pEntries = aScreensPS2[SCR_CONTROLLER_CONFIG_PC].m_aEntries;
   for (Int32 i = 0; i < NUM_MENU_ENTRIES; i++) {
-    if (pEntries[i].m_nAction != MENUOPT_ONOFF_VIBRATION)
-      continue;
-    memmove(&pEntries[i], &pEntries[i + 1],
-            (NUM_MENU_ENTRIES - 1 - i) * sizeof(sMenuEntry));
-    memset(&pEntries[NUM_MENU_ENTRIES - 1], 0, sizeof(sMenuEntry));
+    while (pEntries[i].m_nAction == MENUOPT_ONOFF_VIBRATION ||
+           pEntries[i].m_nAction == MENUOPT_PAD_LAYOUT) {
+      memmove(&pEntries[i], &pEntries[i + 1],
+              (NUM_MENU_ENTRIES - 1 - i) * sizeof(sMenuEntry));
+      memset(&pEntries[NUM_MENU_ENTRIES - 1], 0, sizeof(sMenuEntry));
+    }
     if (pEntries[i].m_nAction == MENUOPT_JUMP &&
         pEntries[i].m_nTargetMenu == SCR_DEFAULT_CONTROLS)
       pEntries[i].m_nY = 275;
-    break;
   }
   bScreensPS2Built = true;
 }

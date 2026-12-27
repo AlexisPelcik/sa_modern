@@ -33,6 +33,7 @@
 #include "../Maths/Maths.h"
 #include "../ModelInfo/ModelInfo.h"
 #include "../ModelInfo/VehicleModelInfo.h"
+#include "../Modern/ModernControls.h"
 #include "../Objects/CutsceneObject.h"
 #include "../Objects/Object.h"
 #include "../Objects/ObjectData.h"
@@ -2826,6 +2827,8 @@ void CVehicle::DoDriveByShootings() {
       bFireWeapon = true;
   } else if (pPad->GetCarGunFired())
     bFireWeapon = true;
+  if (ModernControls::IsPadFireOff())
+    bFireWeapon = false;
 
   AnimationId nAnimIds[3];
   AssocGroupId nAnimGroup = ANIM_STD_PED;

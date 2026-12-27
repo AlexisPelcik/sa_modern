@@ -29,6 +29,7 @@
 #include "../Core/controllerconfig.h"
 #include "../Effects/fx.h"
 #include "../Maths/Maths.h"
+#include "../Modern/ModernControls.h"
 #include "../Peds/population.h"
 #include "../Pipes/PC_PlantsMgr.h"
 #include "../Renderer/PostEffects.h"
@@ -1552,6 +1553,9 @@ bool8 CMenuManager::ProcessPCMenuOptions(int8 LeftRight,
     break;
   case MENUOPT_SUBTITLE_OPACITY:
     ChangeSubtitleSetting(SUBTITLE_SETTING_OPACITY, LeftRight < 0 ? -1 : 1);
+    break;
+  case MENUOPT_PAD_LAYOUT:
+    ModernControls::ChangeLayout(LeftRight);
     break;
   case MENUOPT_ONOFF_VIBRATION:
     SetVibration(
