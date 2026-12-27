@@ -422,12 +422,14 @@ CPad::ReconcileTwoControllersInput(const CControllerState &From1rstController,
     ReconState.Start = PAD_BUTTON_DOWN;
   if (From1rstController.Select || From2ndController.Select)
     ReconState.Select = PAD_BUTTON_DOWN;
-  if (From1rstController.ButtonSquare || From2ndController.ButtonSquare)
-    ReconState.ButtonSquare = PAD_BUTTON_DOWN;
+  // PC: 255 for these two if either was pressed at all. They're the pedals, and
+  // a trigger's pressure (ModernDriving::PedalPressure) has to get through
+  ReconState.ButtonSquare =
+      MAX(From1rstController.ButtonSquare, From2ndController.ButtonSquare);
   if (From1rstController.ButtonTriangle || From2ndController.ButtonTriangle)
     ReconState.ButtonTriangle = PAD_BUTTON_DOWN;
-  if (From1rstController.ButtonCross || From2ndController.ButtonCross)
-    ReconState.ButtonCross = PAD_BUTTON_DOWN;
+  ReconState.ButtonCross =
+      MAX(From1rstController.ButtonCross, From2ndController.ButtonCross);
   if (From1rstController.ButtonCircle || From2ndController.ButtonCircle)
     ReconState.ButtonCircle = PAD_BUTTON_DOWN;
   if (From1rstController.ShockButtonL || From2ndController.ShockButtonL)

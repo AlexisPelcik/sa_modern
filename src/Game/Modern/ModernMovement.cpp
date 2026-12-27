@@ -1,4 +1,5 @@
 #include "ModernMovement.h"
+#include "ModernDriving.h"
 
 #include "../Core/Camera.h"
 #include "../Core/Pad.h"
@@ -60,7 +61,11 @@ bool IsOn() {
 
 float ShapeSticks(int PadNumber, float &LeftX, float &LeftY, float &RightX,
                   float &RightY) {
-  if (PadNumber != 0 || !IsOn())
+  if (PadNumber != 0)
+    return PC_DEAD_ZONE;
+  if (ModernDriving::ShapeSticks(LeftX, LeftY, RightX, RightY))
+    return 0.0f;
+  if (!IsOn())
     return PC_DEAD_ZONE;
   CPlayerPed *pPed = FindPlayerPed(0);
   if (!pPed || pPed->m_nPedFlags.bInVehicle ||

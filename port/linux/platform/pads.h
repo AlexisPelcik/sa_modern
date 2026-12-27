@@ -38,7 +38,10 @@ struct PortPadInfo {
 
 struct PortPadState {
   int axes[PORT_PAD_AXES];                 // -32768 to 32767
-  unsigned char buttons[PORT_PAD_BUTTONS]; // 0x80 held
+  unsigned char buttons[PORT_PAD_BUTTONS]; // 0x80 held. A trigger's low 7 bits
+                                           // are its pressure, 1 to 127, there
+                                           // before it's pulled far enough to
+                                           // be held; 0 for any other button
   unsigned
       pov; // hundredths of a degree clockwise from up, or 0xffffffff centred
 };

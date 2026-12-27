@@ -198,7 +198,7 @@ Windows.
   R1 turn and Circle fires. The controller menu's Pad Layout row changes to the PlayStation 2's and back
   ([docs/linux-port.md#modern-pad-layout](docs/linux-port.md#modern-pad-layout)). L1 held on foot opens a
   [weapon wheel](docs/linux-port.md#weapon-wheel), and [movement on foot](docs/linux-port.md#modern-movement) answers
-  quicker.
+  quicker. In a vehicle the pedals follow [how far the triggers are pulled](docs/linux-port.md#modern-driving).
 - With a pad, the prompts show its own buttons as glyphs (Xbox, PlayStation, Switch or a generic pad's), and the
   keyboard's names again once a key is pressed (#5634). The glyphs are `models/padbtns.txd`, in every release archive:
   a build from source needs `assets/models/padbtns.txd` copied into the game's `models/`, or the pads' buttons keep

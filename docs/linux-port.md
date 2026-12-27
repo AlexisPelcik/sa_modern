@@ -1916,6 +1916,23 @@ animations are PC's, so walking and running speeds are too.
 - The right stick turns the camera on foot in the Mouse + Keys configuration too, where PC ignores it. Up looks down, as
   PC's Joypad configuration has it; Joypad Settings' inversion changes both.
 
+### Modern driving
+
+`src/Game/Modern/ModernDriving.cpp`; `ModernDriving=0` in `[Controls]` gives PC's controls back. Only the controls change:
+the handling is PC's, and so are the other drivers.
+
+- **The accelerator and the brake follow how far their trigger is pulled**, as the PlayStation 2's pressure-sensitive
+  buttons did, in every vehicle. PC's code already took 0 to 255; the pad's side only gave 0 or 255. A Sultan after 2 s:
+  8 m/s with R2 pulled 25%, 12 at 40%, 17 at 60%, 22 at 100% (before: 22 from 30% on).
+- The pull counts from 5% to 95% of the trigger's travel. A trigger is still held as a button past 0.3 of it, for aiming,
+  firing and the menus. A key, or a pad's plain button (Cross in the Classic layout), is the whole pedal.
+- `PortPadState` has the pressure in the low 7 bits of a trigger's button, below DirectInput's 0x80. The Windows exes get
+  it from SDL2's pads too; PC's own DirectInput pads have none.
+- **The stick steers from 0.1 of its way, not 0.3**, and starts from nothing instead of jumping to 3.5 degrees. Leaning a
+  bike and the right stick keep PC's 0.3. Cars, bikes and boats only: aircraft are PC's.
+- **The steering keys ease in**: the whole lock in 0.3 s, with less of it at the start, so a tap turns the wheels less.
+- Turning the wheels less at speed, but not in a slide or with the handbrake, is PC's own (`CAutomobile::ProcessControl`).
+
 ### Movies (`port/linux/movie/`)
 
 osw.cpp's movie player runs as it is in `osw_linux.cpp` (#4462): `CreateVideoPlayer` builds a DirectShow filter graph

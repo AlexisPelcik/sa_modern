@@ -14,7 +14,8 @@
 // right, left and top face buttons), so
 //   PC's default bindings and the menus' button names land where a PlayStation
 //   2 pad has them;
-// - each trigger as a button of its own (L2, R2) past 0.3 of its travel.
+// - each trigger as a button of its own (L2, R2) past 0.3 of its travel, with
+// how far it's pulled beside it (PortPadState), as the PlayStation 2's were.
 // Through DirectInput an XInput pad's triggers
 //   are one shared Z axis, which pulled together cancel out, and PC reads
 //   neither.
@@ -114,6 +115,21 @@ const int NUM_CONTROLLER_BUTTONS =
 // the triggers are buttons 5 and 6 (L2, R2) past CapturePad's 0.3 of their
 // travel
 const int TRIGGER_PRESSED = 32767 * 3 / 10;
+// where their pressure starts and where it's full: a worn trigger neither rests
+// at 0 nor reaches the end
+const int TRIGGER_REST = 32767 / 20;
+const int TRIGGER_FULL = 32767 - 32767 / 20;
+
+// a trigger as PortPadState's button: its pressure, and 0x80 once it's held
+unsigned char TriggerButton(int travel) {
+  if (travel <= TRIGGER_REST)
+    return 0;
+  if (travel > TRIGGER_FULL)
+    travel = TRIGGER_FULL;
+  int pressure =
+      1 + (travel - TRIGGER_REST) * 126 / (TRIGGER_FULL - TRIGGER_REST);
+  return (unsigned char)(pressure | (travel > TRIGGER_PRESSED ? 0x80 : 0));
+}
 
 // Whether SDL's joystick at a device index is one DirectInput's
 // DI8DEVCLASS_GAMECTRL would give (#4644): a game controller SDL has a mapping
@@ -322,12 +338,10 @@ bool PortPadGetState(int index, PortPadState *state) {
       if (controllerButtons[i] != SDL_CONTROLLER_BUTTON_INVALID &&
           SDL_GameControllerGetButton(c, controllerButtons[i]))
         state->buttons[i] = 0x80;
-    if (SDL_GameControllerGetAxis(c, SDL_CONTROLLER_AXIS_TRIGGERLEFT) >
-        TRIGGER_PRESSED)
-      state->buttons[4] = 0x80;
-    if (SDL_GameControllerGetAxis(c, SDL_CONTROLLER_AXIS_TRIGGERRIGHT) >
-        TRIGGER_PRESSED)
-      state->buttons[5] = 0x80;
+    state->buttons[4] = TriggerButton(
+        SDL_GameControllerGetAxis(c, SDL_CONTROLLER_AXIS_TRIGGERLEFT));
+    state->buttons[5] = TriggerButton(
+        SDL_GameControllerGetAxis(c, SDL_CONTROLLER_AXIS_TRIGGERRIGHT));
     return true;
   }
   SDL_Joystick *j = pad.joystick;
