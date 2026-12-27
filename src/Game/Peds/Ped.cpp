@@ -20,6 +20,7 @@
 #include "../Core/player.h"
 #include "../Maths/Maths.h"
 #include "../ModelInfo/ModelInfo.h"
+#include "../Modern/ModernMovement.h"
 #include "../RwStuff/handy.h"
 #include "../Task/TaskCarUtils.h"
 #include "../Vehicles/Vehicle.h"
@@ -1301,7 +1302,8 @@ void CPed::CalculateNewVelocity() {
     if (IsPlayer()) {
       bTurningAFAP = StepPedHeading(
           m_fCurrentHeading, m_fHeadingChangeRateAccel, m_fDesiredHeading,
-          GetHeadingChangeRate(), true, CTimer::GetTimeStep(), fHeadingDiff);
+          ModernMovement::TurnRate((CPlayerPed *)this, GetHeadingChangeRate()),
+          true, CTimer::GetTimeStep(), fHeadingDiff);
     } else {
       // A fix of PC's own frame-rate dependence (#5667, #4956: the wiki's Fixes
       // page). PC turns a ped once a frame: by its turn rate times the time

@@ -23,6 +23,7 @@
 #include "../Event/Events.h"
 #include "../Maths/Maths.h"
 #include "../Maths/matrix.h"
+#include "../Modern/ModernMovement.h"
 #include "../Peds/Ped.h"
 #include "../Peds/PedGroup.h"
 #include "../Peds/PedIntelligence.h"
@@ -1283,6 +1284,7 @@ void CTaskSimplePlayerOnFoot::PlayerControlZelda(CPlayerPed *pPlayerPed,
   // PC reads the camera's orientation before anything else.
   float fCamOrientation = TheCamera.Orientation;
   pPlayerPed->GetPlayerData()->m_vecFightMovement = CVector2D(0.0f, 0.0f);
+  ModernMovement::StickMoves(pPlayerPed);
   CPad *pPad = pPlayerPed->GetPadFromPlayer();
   float moveBlendRatio;
   float fStickX = pPad->GetPedWalkLeftRight();
@@ -1307,7 +1309,8 @@ void CTaskSimplePlayerOnFoot::PlayerControlZelda(CPlayerPed *pPlayerPed,
             pPlayerPed,
             CVector(-CMaths::Sin(fStickAngle), CMaths::Cos(fStickAngle), 0.0f),
             0.0f)) {
-      float maxAccel = PLAYER_MOVE_BLEND_ACCEL * CTimer::GetTimeStep();
+      float maxAccel = ModernMovement::MoveBlendAccel(PLAYER_MOVE_BLEND_ACCEL) *
+                       CTimer::GetTimeStep();
       if (moveBlendRatio - pPlayerPed->GetPlayerData()->m_moveBlendRatio >
           maxAccel)
         pPlayerPed->GetPlayerData()->m_moveBlendRatio += maxAccel;

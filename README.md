@@ -196,7 +196,9 @@ Windows.
 - The pad's default controls are modern (this fork's): on foot L2 aims, R2 fires, L1 and R1 change weapon; in a vehicle
   R2 accelerates, L2 brakes, Cross is the handbrake, L1 turns shooting on and off and R1 shoots; in an aircraft L1 and
   R1 turn and Circle fires. The controller menu's Pad Layout row changes to the PlayStation 2's and back
-  ([docs/linux-port.md#modern-pad-layout](docs/linux-port.md#modern-pad-layout)).
+  ([docs/linux-port.md#modern-pad-layout](docs/linux-port.md#modern-pad-layout)). L1 held on foot opens a
+  [weapon wheel](docs/linux-port.md#weapon-wheel), and [movement on foot](docs/linux-port.md#modern-movement) answers
+  quicker.
 - With a pad, the prompts show its own buttons as glyphs (Xbox, PlayStation, Switch or a generic pad's), and the
   keyboard's names again once a key is pressed (#5634). The glyphs are `models/padbtns.txd`, in every release archive:
   a build from source needs `assets/models/padbtns.txd` copied into the game's `models/`, or the pads' buttons keep

@@ -43,6 +43,7 @@ int IsInRange10To15(int n) // real name unknown: named from what it does;
 #include "../Maths/Maths.h"
 #include "../Maths/Vector2D.h"
 #include "../ModelInfo/ModelInfo.h"
+#include "../Modern/WeaponWheel.h"
 #include "../Peds/PedGroup.h"
 #include "../Peds/PlayerPed.h"
 #include "../Peds/PopCycle.h"
@@ -1905,6 +1906,7 @@ void CHud::Draw() {
     CSprite2d::SetHudAnchor(CSprite2d::HUD_ANCHOR_RIGHT,
                             CSprite2d::HUD_ANCHOR_TOP);
     DrawMissionTimers();
+    WeaponWheel::Draw();
   }
 
   CSprite2d::SetHudAnchor(CSprite2d::HUD_ANCHOR_LEFT,
