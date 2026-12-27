@@ -1871,6 +1871,9 @@ Controller Setup, and `Pad.cpp` still sees a PlayStation 2 pad.
 - **Shooting mode** is `CTaskSimpleGangDriveBy`, the drive-by of PC's own cheat: the right stick aims, the car still
   drives. It needs an SMG with ammunition, and ends on L1, on leaving the vehicle, without ammunition, when the player's
   controls are taken, and on a script's `SET_PLAYER_CAN_DO_DRIVE_BY 0`, which stays in force after it.
+- **The view stays** as shooting mode goes on and off: the aim starts where the player looks, and the car camera takes over
+  where they aimed. The aim goes back behind the vehicle only while it moves and the stick is left alone for 2 to 5 s
+  (PC's times), as the car camera does.
 - It goes by the bindings, not the setting: only when one button both fires and looks right in a vehicle. Other
   bindings do what PC has them do. The keyboard and mouse are unchanged.
 - **`PadLayout`** in `sa.ini`'s `[Controls]` picks the defaults: `1` modern, `0` the PlayStation 2's. A `sa.ini` without

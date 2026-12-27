@@ -62,6 +62,10 @@ bool WantsToShootFromCar(CPed *pPed, CVehicle *pVehicle);
 bool IsPadFireOff();
 // The drive-by task was started for shooting mode
 void ShootingStarted();
+// Whether shooting mode's drive-by task is running: its camera starts where
+// the player looks, and stays there while the vehicle stands
+// (CCam::Process_AimWeapon)
+bool IsShooting();
 // Whether the drive-by task shooting mode started should end now
 bool ShootingShouldEnd(CPed *pPed);
 // The player's drive-by task ended, whatever ended it. Whether the script

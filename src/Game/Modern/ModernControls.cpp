@@ -297,6 +297,8 @@ void ShootingStarted() {
   bScriptForbids = false;
 }
 
+bool IsShooting() { return bTaskIsOurs; }
+
 bool ShootingShouldEnd(CPed *pPed) {
   if (!bTaskIsOurs)
     return false;
